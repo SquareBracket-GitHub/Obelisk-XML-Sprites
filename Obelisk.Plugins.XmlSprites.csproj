@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0-alpha</Version>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ObeliskSource)' == ''">
+    <PackageReference Include="Obelisk.Plugin" Version="[1.0.0-beta]" />
+    <PackageReference Include="Obelisk.Plugins.Images" Version="[0.1.5-alpha]" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ObeliskSource)' != ''">
+    <ProjectReference Include="$(ObeliskSource)/src/Obelisk.Plugin/Obelisk.Plugin.csproj" />
+    <ProjectReference Include="$(ObeliskSource)/src/Obelisk.Plugins.Images/Obelisk.Plugins.Images.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="obelisk.plugin.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

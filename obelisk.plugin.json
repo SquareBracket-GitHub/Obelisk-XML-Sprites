@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "name": "xml-sprites",
+  "version": "1.0.0-alpha",
+  "engineMinimum": "1.0.0",
+  "engineMaximumExclusive": "1.1.0",
+  "assembly": "Obelisk.Plugins.XmlSprites.dll",
+  "entryPoint": "Obelisk.Plugins.XmlSprites.XmlSpritesPlugin"
+}
