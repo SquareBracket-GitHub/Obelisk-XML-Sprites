@@ -1,6 +1,6 @@
 # XML Sprites
 
-XML Sprites is an official, separately installed Obelisk Engine plugin. The initial plugin version is `1.0.0-alpha`. Its manifest targets the engine's 1.0 contract. Source builds use the Obelisk Engine `1.0.0-beta` checkout.
+XML Sprites is an official, separately installed Obelisk Engine plugin. The initial plugin version is `1.0.0`. Its manifest targets the engine's 1.0 contract. Source builds use the Obelisk Engine `1.0.0` checkout.
 
 Build from sibling checkouts with `dotnet build -p:ObeliskSource=../Obelisk-Engine`. To register the plugin's asset loader, place the plugin build output in a dedicated subdirectory of the application's Obelisk plugin directory. A game referencing the library can also call `SpriteAtlasData.LoadFile` directly.
 

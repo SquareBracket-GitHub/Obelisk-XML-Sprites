@@ -3,18 +3,24 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.0.0-alpha</Version>
+    <Version>1.0.0</Version>
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup Condition="'$(ObeliskSource)' == ''">
-    <PackageReference Include="Obelisk.Plugin" Version="[1.0.0-beta]" />
-    <PackageReference Include="Obelisk.Plugins.Images" Version="[0.1.5-alpha]" />
+    <PackageReference Include="Obelisk.Plugin" Version="[1.0.0]" />
+    <PackageReference Include="Obelisk.Plugins.Images" Version="[1.0.0]" />
   </ItemGroup>
   <ItemGroup Condition="'$(ObeliskSource)' != ''">
     <ProjectReference Include="$(ObeliskSource)/src/Obelisk.Plugin/Obelisk.Plugin.csproj" />
     <ProjectReference Include="$(ObeliskSource)/src/Obelisk.Plugins.Images/Obelisk.Plugins.Images.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="obelisk.plugin.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="true" PackagePath="/" />
+    <None Update="obelisk.plugin.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" Pack="true" PackagePath="/" />
   </ItemGroup>
+  <Target Name="PublishPluginManifest" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="$(MSBuildProjectDirectory)/obelisk.plugin.json"
+                             RelativePath="obelisk.plugin.json" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 </Project>
